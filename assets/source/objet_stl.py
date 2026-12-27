@@ -19,7 +19,7 @@ boite(-9, -14, 2.5, 13, 1.1, .4); boite(-10, -18, 2.5, 10, 1.1, .4)
 boite(7, -9, 2.5, 19, 9.5, 1.4, 9); boite(7, -9, 3.9, 20, 10.5, 1.4, 9); boite(7, -9, 5.3, 21, 11.5, 4, 9)
 tour(7, -9, [(5, 9.3), (4.6, 10.4), (2.7, 12.6), (2, 15.5), (2.2, 18), (3.6, 21), (4.7, 24), (4.5, 26.6), (3, 28.4), (0, 29)])
 # Grossi et penché vers l'arrière : la vue de départ de GitHub est très plongeante.
-A, E = math.radians(-32), 2.4
+A, E = math.radians(-68), 1
 def poser(p): x, y, z = p; return (E*x, E*(y*math.cos(A)-z*math.sin(A)), E*(y*math.sin(A)+z*math.cos(A)))
 G, F = F, []; [tri(*(poser(p) for p in f[1:])) for f in G]
 bas = min(p[2] for f in F for p in f[1:]); F = [(f[0], *((x, y, z-bas) for x, y, z in f[1:])) for f in F]
