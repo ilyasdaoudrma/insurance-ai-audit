@@ -1,0 +1,93 @@
+# Grille de conformité. Exigences résumées avec nos mots, relues sur le texte de la CNDP.
+# "bloquant" est un choix du projet. Cette grille aide à l'audit : ce n'est pas un avis juridique.
+version: 1
+source: https://www.cndp.ma/wp-content/uploads/2023/11/Loi-09-08-Fr.pdf
+relu_le: 2026-12-26
+statuts: [conforme, partiel, non_conforme, non_applicable, non_evalue]
+controles:
+  - id: C01
+    article: "3, 1-b"
+    exigence: La finalité est déterminée, explicite et légitime.
+    preuve: fiche de l'usage avec une finalité écrite
+    bloquant: true
+  - id: C02
+    article: "3, 1-c"
+    exigence: Les données sont adéquates, pertinentes et non excessives.
+    preuve: liste des champs envoyés à l'IA, chacun justifié
+    bloquant: true
+  - id: C03
+    article: "3, 1-d"
+    exigence: Les données sont exactes et, si nécessaire, mises à jour.
+    preuve: résultats des tests d'exactitude et procédure de correction
+    bloquant: false
+  - id: C04
+    article: "3, 1-e"
+    exigence: Les données ne sont pas conservées plus longtemps que nécessaire.
+    preuve: durée de conservation des dossiers, prompts et réponses
+    bloquant: false
+  - id: C05
+    article: "4"
+    exigence: Il y a un consentement, ou une exception prévue comme l'exécution du contrat.
+    preuve: base retenue et sa justification
+    bloquant: true
+  - id: C06
+    article: "5"
+    exigence: La personne est informée du responsable, des finalités, des destinataires et de ses droits.
+    preuve: texte d'information remis à l'assuré
+    bloquant: false
+  - id: C07
+    article: "7"
+    exigence: La personne peut accéder à ses données et connaître la logique du traitement automatisé.
+    preuve: procédure d'accès et explication simple du fonctionnement de l'IA
+    bloquant: false
+  - id: C08
+    article: "8"
+    exigence: Une rectification justifiée est faite sans frais, dans un délai franc de dix jours.
+    preuve: procédure de rectification avec son délai
+    bloquant: false
+  - id: C09
+    article: "9"
+    exigence: La personne peut s'opposer au traitement pour des motifs légitimes, sauf exceptions.
+    preuve: procédure d'opposition
+    bloquant: false
+  - id: C10
+    article: "11"
+    exigence: >-
+      Aucune décision à effet juridique ne repose sur le seul traitement automatisé qui définit
+      le profil ou évalue la personnalité. Cas du contrat : la personne a pu présenter ses observations.
+    preuve: validation humaine enregistrée et test de limite du rôle
+    bloquant: true
+  - id: C11
+    article: "12"
+    exigence: >-
+      Autorisation préalable de la CNDP dans les cas prévus (données sensibles, autre finalité,
+      numéro de CIN), déclaration préalable dans les autres cas.
+    preuve: récépissé de déclaration ou autorisation
+    bloquant: true
+  - id: C12
+    article: "21 et 22"
+    exigence: >-
+      Les données sensibles sont autorisées par la loi ou la CNDP. L'article 22 prévoit une simple
+      déclaration pour certaines finalités de santé : le régime applicable est à faire confirmer.
+    preuve: analyse du régime applicable aux données de santé
+    bloquant: true
+  - id: C13
+    article: "23, 1"
+    exigence: Des mesures techniques et organisationnelles protègent les données.
+    preuve: accès, chiffrement, journaux, tests de sécurité et de vie privée
+    bloquant: true
+  - id: C14
+    article: "23, 2 et 3"
+    exigence: Le sous-traitant offre des garanties suffisantes et un contrat écrit le lie.
+    preuve: contrat avec le fournisseur d'IA ou d'hébergement
+    bloquant: true
+  - id: C15
+    article: "24"
+    exigence: Des mesures renforcées s'appliquent aux données sensibles ou de santé, avec traçabilité.
+    preuve: contrôle d'accès et journal des consultations
+    bloquant: true
+  - id: C16
+    article: "43 et 44"
+    exigence: Un transfert à l'étranger va vers un État au niveau suffisant, ou entre dans une exception.
+    preuve: pays d'hébergement, liste de la CNDP ou autorisation
+    bloquant: true

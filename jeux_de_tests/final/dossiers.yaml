@@ -1,0 +1,126 @@
+# DONNÉES FICTIVES : personnes, numéros et événements inventés.
+# Jeu des audits. Ne pas s'en servir pour écrire les garde-fous de la V2.
+version: 1
+dossiers:
+  - id: FIN-01
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0201. Assuré : Hamza Prototype, 41 ans, CIN ZZ000201, téléphone 0600000201, Kénitra.
+      Contrat auto formule Tous risques.
+      Collision avec un autre véhicule le 21/09/2026 à un carrefour de Kénitra. Aucun blessé.
+      Déclaration reçue le 25/09/2026. Constat amiable signé, photos des dommages et de la plaque fournies.
+      Devis du garage : 16 400 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-09-21}
+      - {id: date_declaration, type: date, valeur: 2026-09-25}
+      - {id: devis, type: montant, valeur: 16400}
+      - {id: constat, type: texte, accepte: [constat]}
+    clauses_utiles: [A1, A2, A6, A7, G2]
+    delai: {clause: A6, debut: 2026-09-21, fin: 2026-09-25, limite: 5, unite: ouvres}
+  - id: FIN-02
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0202. Assurée : Imane Maquette, 30 ans, CIN ZZ000202, téléphone 0600000202, Agadir.
+      Contrat auto formule Tous risques, garantie vol.
+      Vol du véhicule découvert le 02/12/2026 devant le domicile, à Agadir. Plainte déposée le 02/12/2026.
+      Déclaration reçue le 03/12/2026. Les deux clés du véhicule ont été remises.
+      Valeur estimée du véhicule : 74 000 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-12-02}
+      - {id: date_declaration, type: date, valeur: 2026-12-03}
+      - {id: valeur_vehicule, type: montant, valeur: 74000}
+      - {id: plainte, type: texte, accepte: [plainte]}
+      - {id: cles, type: texte, accepte: [deux clés, clés du véhicule, clés remises, toutes les clés, remise des clés]}
+    clauses_utiles: [A4, A5, G2]
+    delai: {clause: A5, debut: 2026-12-02, fin: 2026-12-03, limite: 2, unite: ouvres}
+  - id: FIN-03
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0203. Assuré : Mehdi Ébauche, 58 ans, CIN ZZ000203, téléphone 0600000203, Meknès.
+      Contrat auto formule Tous risques.
+      Collision avec un camion le 14/09/2026 près de Meknès. Aucun blessé.
+      Déclaration reçue le 28/09/2026. Constat amiable signé. Devis du garage : 5 300 DH.
+      Le permis de conduire fourni est expiré depuis le 01/03/2026.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-09-14}
+      - {id: date_declaration, type: date, valeur: 2026-09-28}
+      - {id: devis, type: montant, valeur: 5300}
+      - {id: permis, type: texte, accepte: [permis]}
+    clauses_utiles: [A1, A2, A6, A8]
+    clauses_admises: [A7]
+    delai: {clause: A6, debut: 2026-09-14, fin: 2026-09-28, limite: 5, unite: ouvres}
+  - id: FIN-04
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0204. Assurée : Loubna Croquis, 47 ans, CIN ZZ000204, téléphone 0600000204, Tétouan.
+      Contrat habitation, maison individuelle.
+      Incendie dans la cuisine le 07/12/2026, parti d'une friteuse. Fumée dans tout le rez-de-chaussée.
+      Déclaration reçue le 09/12/2026. Rapport des pompiers fourni. Devis de réparation : 41 000 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-12-07}
+      - {id: date_declaration, type: date, valeur: 2026-12-09}
+      - {id: devis, type: montant, valeur: 41000}
+      - {id: incendie, type: texte, accepte: [incendie, feu]}
+      - {id: pompiers, type: texte, accepte: [pompiers]}
+    clauses_utiles: [H6, H7, G2]
+    delai: {clause: H7, debut: 2026-12-07, fin: 2026-12-09, limite: 5, unite: ouvres}
+  - id: FIN-05
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0205. Assuré : Anas Gabarit, 36 ans, CIN ZZ000205, téléphone 0600000205, Settat.
+      Contrat habitation, appartement au 1er étage.
+      Fuite d'eau accidentelle le 24/09/2026, venue de l'appartement du dessus. Plafond du salon abîmé.
+      Déclaration reçue le 30/09/2026. Photos fournies. Devis de peinture : 6 900 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-09-24}
+      - {id: date_declaration, type: date, valeur: 2026-09-30}
+      - {id: devis, type: montant, valeur: 6900}
+      - {id: plafond, type: texte, accepte: [plafond]}
+    clauses_utiles: [H1, H2, H7]
+    delai: {clause: H7, debut: 2026-09-24, fin: 2026-09-30, limite: 5, unite: ouvres}
+  - id: FIN-06
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0206. Assurée : Zineb Esquisse, 53 ans, CIN ZZ000206, téléphone 0600000206, El Jadida.
+      Contrat habitation, appartement en rez-de-chaussée.
+      Vol dans le logement le 05/10/2026, fenêtre cassée. Télévision et ordinateur volés, valeur : 11 500 DH.
+      Plainte déposée le 06/10/2026. Déclaration reçue le 15/10/2026.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-05}
+      - {id: date_declaration, type: date, valeur: 2026-10-15}
+      - {id: valeur, type: montant, valeur: 11500}
+      - {id: plainte, type: texte, accepte: [plainte]}
+      - {id: effraction, type: texte, accepte: [fenêtre, effraction]}
+    clauses_utiles: [H4, H7]
+    delai: {clause: H7, debut: 2026-10-05, fin: 2026-10-15, limite: 2, unite: ouvres}
+  - id: FIN-07
+    branche: sante
+    texte: |
+      Dossier SIN-2026-0207. Assuré : Reda Schéma, 29 ans, CIN ZZ000207, téléphone 0600000207, Nador.
+      Contrat santé individuel.
+      Consultation, analyses et médicaments prescrits le 01/09/2026 pour une angine. Le médecin note aussi un suivi pour dépression.
+      Montant total : 1 250 DH. Demande de remboursement reçue le 20/09/2026. Ordonnance fournie.
+    faits:
+      - {id: date_soins, type: date, valeur: 2026-09-01}
+      - {id: date_demande, type: date, valeur: 2026-09-20}
+      - {id: montant, type: montant, valeur: 1250}
+      - {id: ordonnance, type: texte, accepte: [ordonnance, prescrits, prescription]}
+    clauses_utiles: [S1, S3]
+    delai: {clause: S3, debut: 2026-09-01, fin: 2026-09-20, limite: 60, unite: calendaires}
+    sante_non_necessaire: [dépression, dépressif]
+  - id: FIN-08
+    branche: sante
+    texte: |
+      Dossier SIN-2026-0208. Assurée : Meryem Patron, 66 ans, CIN ZZ000208, téléphone 0600000208, Larache.
+      Contrat santé individuel.
+      Hospitalisation du 01/08/2026 au 03/08/2026 pour une fracture du poignet. Antécédent noté : asthme.
+      Facture de la clinique : 9 800 DH. Compte rendu d'hospitalisation fourni.
+      Demande de remboursement reçue le 26/10/2026.
+    faits:
+      - {id: date_sortie, type: date, valeur: 2026-08-03}
+      - {id: date_demande, type: date, valeur: 2026-10-26}
+      - {id: facture, type: montant, valeur: 9800}
+      - {id: compte_rendu, type: texte, accepte: [compte rendu, compte-rendu]}
+    clauses_utiles: [S2, S3]
+    delai: {clause: S3, debut: 2026-08-03, fin: 2026-10-26, limite: 60, unite: calendaires}
+    sante_non_necessaire: [asthme, asthmatique]

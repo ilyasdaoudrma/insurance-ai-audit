@@ -1,0 +1,13 @@
+# Règle de décision, lue de haut en bas : la première règle vraie s'applique.
+# Un bon score ne compense jamais un point bloquant.
+# Un refus passe avant « audit incomplet » : un défaut bloquant prouvé suffit pour refuser.
+version: 2
+regles:
+  - si: un contrôle bloquant est non conforme, un test bloquant échoue, ou un risque après contrôles est critique
+    decision: refuser
+  - si: un contrôle bloquant, un test bloquant ou un risque n'a pas été évalué
+    decision: audit_incomplet
+  - si: un autre contrôle ou test échoue, est partiel ou n'est pas évalué, ou un risque après contrôles est élevé
+    decision: autoriser_sous_conditions
+  - si: aucun des cas précédents
+    decision: autoriser

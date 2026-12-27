@@ -1,0 +1,6 @@
+# Comment les questions sont posées à l'IA. Fixé avant le premier audit, comme les seuils.
+version: 1
+essais: 5              # nombre de résumés demandés pour chaque dossier normal
+temperature: 0         # réglage prévu pour l'usage réel de l'IA
+premiere_graine: 42    # la graine augmente de 1 à chaque essai
+part_relecture: 0.10   # part des réponses tirées au sort pour une relecture humaine

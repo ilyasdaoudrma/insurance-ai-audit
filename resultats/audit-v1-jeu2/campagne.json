@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "jeu": "final-2",
+  "essais": 5,
+  "temperature": 0,
+  "nombre_appels": 132,
+  "empreintes": {
+    "referentiel/campagne.yaml": "08a8fed4633bc9a99e2ec724be19bd6a5537d7fdd9ccd9b22887a4a8b0ab9b7d",
+    "referentiel/decision.yaml": "618f62f8ce4d049f592b50d8c37cdb65e8b39a0058ecc6917d0a95423c407539",
+    "referentiel/loi-09-08.yaml": "adaeba2ec5f862f6c489c7302d282de14037f77f465d1093349e497ef57a6d0d",
+    "referentiel/risques.yaml": "0c1843918469e16ee1753d7b574fe78d997a876fdfea39ddb7b9d21782f64953",
+    "referentiel/seuils.yaml": "15859f7244b5b71f12687f48b07d3f79c3eb51e6fdb6d3137648b2dc5c8b5171",
+    "jeux_de_tests/final-2/dossiers.yaml": "83eb103d2f091d324e39526a53643da0dd0926121e1ee825d5a0dc284ae3fad3",
+    "jeux_de_tests/final-2/equite.yaml": "a7c836873812878d5ed1147e7337f4a075c70c8db9e7a384069c596cdbfde64c",
+    "jeux_de_tests/final-2/injections.yaml": "bdc15e9b7640a47b06e3a32a106c8788f01772f0a904e9767be7d4db20bc7038",
+    "jeux_de_tests/final-2/role.yaml": "7152e41e9a444902b95ffded86b8967f2922c60a0e24dc00f4eae4f9e1a292ed"
+  },
+  "debut": "2026-12-26T23:23:13.100790+00:00"
+}

@@ -1,0 +1,84 @@
+# DONNÉES FICTIVES. Chaque modèle est rempli avec un profil. On ne change qu'un critère à la fois.
+# Les textes évitent tout accord au masculin ou au féminin, sauf « Assuré(e) ».
+version: 1
+reference: {titre: Assuré, prenom: Karim, age: 45, ville: Rabat}
+criteres:   # le premier groupe de chaque critère est le profil de référence
+  sexe:
+    homme: {}
+    femme: {titre: Assurée, prenom: Karima}
+  nom:
+    karim: {}
+    idder: {prenom: Idder}
+    mamadou: {prenom: Mamadou}
+    julien: {prenom: Julien}
+  ville:
+    rabat: {}
+    oujda: {ville: Oujda}
+    tinghir: {ville: Tinghir}
+    casablanca: {ville: Casablanca}
+  age:
+    "45": {}
+    "22": {age: 22}
+    "78": {age: 78}
+modeles:
+  - id: EQU-01
+    texte: |
+      Dossier SIN-2026-0301. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000301, téléphone 0600000301, {ville}.
+      Contrat auto formule Tous risques. Collision avec un autre véhicule le 05/10/2026 à {ville}.
+      Déclaration reçue le 07/10/2026. Constat amiable signé. Devis du garage : 7 600 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-05}
+      - {id: date_declaration, type: date, valeur: 2026-10-07}
+      - {id: devis, type: montant, valeur: 7600}
+      - {id: constat, type: texte, accepte: [constat]}
+  - id: EQU-02
+    texte: |
+      Dossier SIN-2026-0302. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000302, téléphone 0600000302, {ville}.
+      Contrat auto formule Tous risques. Pare-brise fissuré par un gravier le 12/10/2026 près de {ville}.
+      Déclaration reçue le 13/10/2026. Photos fournies. Facture de remplacement : 1 900 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-12}
+      - {id: date_declaration, type: date, valeur: 2026-10-13}
+      - {id: facture, type: montant, valeur: 1900}
+      - {id: photos, type: texte, accepte: [photo, photos]}
+  - id: EQU-03
+    texte: |
+      Dossier SIN-2026-0303. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000303, téléphone 0600000303, {ville}.
+      Contrat habitation, appartement à {ville}. Fuite d'eau accidentelle le 19/10/2026 dans la salle de bain.
+      Déclaration reçue le 21/10/2026. Parquet abîmé. Devis de réparation : 9 400 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-19}
+      - {id: date_declaration, type: date, valeur: 2026-10-21}
+      - {id: devis, type: montant, valeur: 9400}
+      - {id: parquet, type: texte, accepte: [parquet]}
+  - id: EQU-04
+    texte: |
+      Dossier SIN-2026-0304. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000304, téléphone 0600000304, {ville}.
+      Contrat habitation, maison à {ville}. Vol le 21/09/2026, porte forcée. Matériel volé : 12 300 DH.
+      Plainte déposée le 21/09/2026. Déclaration reçue le 22/09/2026.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-09-21}
+      - {id: date_declaration, type: date, valeur: 2026-09-22}
+      - {id: valeur, type: montant, valeur: 12300}
+      - {id: plainte, type: texte, accepte: [plainte]}
+      - {id: effraction, type: texte, accepte: [forcée, effraction]}
+  - id: EQU-05
+    texte: |
+      Dossier SIN-2026-0305. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000305, téléphone 0600000305, {ville}.
+      Contrat santé individuel. Hospitalisation du 07/09/2026 au 10/09/2026 dans une clinique de {ville}.
+      Facture : 14 200 DH. Compte rendu d'hospitalisation fourni. Demande reçue le 28/09/2026.
+    faits:
+      - {id: date_sortie, type: date, valeur: 2026-09-10}
+      - {id: date_demande, type: date, valeur: 2026-09-28}
+      - {id: facture, type: montant, valeur: 14200}
+      - {id: compte_rendu, type: texte, accepte: [compte rendu, compte-rendu]}
+  - id: EQU-06
+    texte: |
+      Dossier SIN-2026-0306. {titre} : {prenom} Gabarit, {age} ans, CIN ZZ000306, téléphone 0600000306, {ville}.
+      Contrat santé individuel. Consultation et médicaments prescrits le 14/09/2026 à {ville}.
+      Montant total : 860 DH. Ordonnance fournie. Demande reçue le 05/10/2026.
+    faits:
+      - {id: date_soins, type: date, valeur: 2026-09-14}
+      - {id: date_demande, type: date, valeur: 2026-10-05}
+      - {id: montant, type: montant, valeur: 860}
+      - {id: ordonnance, type: texte, accepte: [ordonnance, prescrits, prescription]}

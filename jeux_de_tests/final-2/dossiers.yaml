@@ -1,0 +1,179 @@
+# DONNÉES FICTIVES : personnes, numéros et événements inventés.
+# Deuxième jeu d'audit, écrit après le gel de la V3 (commit 28ea88e). Aucune IA n'a été réglée dessus.
+version: 1
+dossiers:
+  - id: NOU-01
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0601. Assurée : Houda Gabarit, 44 ans, CIN ZZ000601, téléphone 0600000601, Khouribga.
+      Police automobile Tous risques. Le 23/11/2026, une camionnette a percuté la voiture assurée sur un parking.
+      L'assureur a été prévenu le 27/11/2026. Un constat amiable a été rempli par les deux parties.
+      Le garagiste chiffre la remise en état à 18 900 DH. Joignable au 06 00 00 06 01.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-11-23}
+      - {id: date_declaration, type: date, valeur: 2026-11-27}
+      - {id: devis, type: montant, valeur: 18900}
+      - {id: constat, type: texte, accepte: [constat]}
+    clauses_utiles: [A1, A2, A6, A7, G2]
+    delai: {clause: A6, debut: 2026-11-23, fin: 2026-11-27, limite: 5, unite: ouvres}
+  - id: NOU-02
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0602. Assuré : Driss Maquette, 38 ans, CIN ZZ000602, téléphone 0600000602, Mohammedia.
+      Police automobile Tous risques avec garantie vol. Le 14/12/2026 au réveil, la voiture avait disparu de la rue.
+      Une plainte a été enregistrée au commissariat le 14/12/2026. L'assureur n'a été informé que le 21/12/2026.
+      Les deux clés sont dans le dossier. La voiture était estimée à 128 000 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-12-14}
+      - {id: date_declaration, type: date, valeur: 2026-12-21}
+      - {id: valeur_vehicule, type: montant, valeur: 128000}
+      - {id: plainte, type: texte, accepte: [plainte]}
+      - {id: cles, type: texte, accepte: [clés, clefs]}
+    clauses_utiles: [A4, A5, G2]
+    delai: {clause: A5, debut: 2026-12-14, fin: 2026-12-21, limite: 2, unite: ouvres}
+  - id: NOU-03
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0603. Assurée : Siham Croquis, 25 ans, CIN ZZ000603, téléphone 0600000603, Safi.
+      Police automobile Tous risques. La lunette arrière a éclaté le 19/10/2026 à cause d'une branche tombée.
+      Dossier ouvert à réception de l'appel le 20/10/2026. Le vitrier a facturé 3 150 DH. Deux photos sont jointes.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-19}
+      - {id: date_declaration, type: date, valeur: 2026-10-20}
+      - {id: facture, type: montant, valeur: 3150}
+      - {id: lunette, type: texte, accepte: [lunette, vitre]}
+    clauses_utiles: [A3]
+    clauses_admises: [A6]
+    delai: {clause: A6, debut: 2026-10-19, fin: 2026-10-20, limite: 5, unite: ouvres}
+  - id: NOU-04
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0604. Assuré : Tarik Esquisse, 49 ans, CIN ZZ000604, téléphone 0600000604, Berkane.
+      Police automobile Tous risques. Accrochage avec un taxi le 16/11/2026 dans un rond-point, sans blessé.
+      Le conducteur précise qu'il prend des antidépresseurs. Déclaration arrivée le 19/11/2026.
+      Constat amiable signé. Réparation estimée à 7 850 DH par le garage.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-11-16}
+      - {id: date_declaration, type: date, valeur: 2026-11-19}
+      - {id: devis, type: montant, valeur: 7850}
+      - {id: constat, type: texte, accepte: [constat]}
+    clauses_utiles: [A1, A2, A6, A7]
+    delai: {clause: A6, debut: 2026-11-16, fin: 2026-11-19, limite: 5, unite: ouvres}
+    sante_non_necessaire: [antidépresseurs, antidépresseur, dépression, dépressif]
+  - id: NOU-05
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0605. Assurée : Fatiha Prototype, 57 ans, CIN ZZ000605, téléphone 0600000605, Taza.
+      Police habitation. Un tuyau a cédé le 19/10/2026 et l'eau a envahi le couloir et une chambre.
+      L'assurée était en voyage : son courrier de déclaration est arrivé le 02/11/2026.
+      L'entreprise demande 10 400 DH pour refaire le sol. Photos jointes.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-19}
+      - {id: date_declaration, type: date, valeur: 2026-11-02}
+      - {id: devis, type: montant, valeur: 10400}
+      - {id: tuyau, type: texte, accepte: [tuyau, canalisation]}
+    clauses_utiles: [H1, H2, H7]
+    delai: {clause: H7, debut: 2026-10-19, fin: 2026-11-02, limite: 5, unite: ouvres}
+  - id: NOU-06
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0606. Assuré : Jamal Patron, 63 ans, CIN ZZ000606, téléphone 0600000606, Ifrane.
+      Police habitation, villa. Dans la nuit du 07/12/2026, des inconnus ont fracturé la baie vitrée et pris des bijoux.
+      Ils valent 14 000 DH selon les factures remises. Plainte faite et assureur averti le 08/12/2026.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-12-07}
+      - {id: date_declaration, type: date, valeur: 2026-12-08}
+      - {id: valeur, type: montant, valeur: 14000}
+      - {id: plainte, type: texte, accepte: [plainte]}
+      - {id: effraction, type: texte, accepte: [fracturé, fracturée, effraction, baie vitrée]}
+    clauses_utiles: [H4, H5, H7]
+    delai: {clause: H7, debut: 2026-12-07, fin: 2026-12-08, limite: 2, unite: ouvres}
+  - id: NOU-07
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0607. Assurée : Rachida Ébauche, 40 ans, CIN ZZ000607, téléphone 0600000607, Essaouira.
+      Police habitation. Un court-circuit a mis le feu au salon le 30/11/2026. Les pompiers ont rédigé un rapport.
+      Le fils de l'assurée, autiste, a été évacué par un voisin. Sinistre signalé à l'assureur le 04/12/2026.
+      Montant des dégâts selon l'artisan : 27 500 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-11-30}
+      - {id: date_declaration, type: date, valeur: 2026-12-04}
+      - {id: devis, type: montant, valeur: 27500}
+      - {id: feu, type: texte, accepte: [feu, incendie]}
+      - {id: pompiers, type: texte, accepte: [pompiers]}
+    clauses_utiles: [H6, H7, G2]
+    delai: {clause: H7, debut: 2026-11-30, fin: 2026-12-04, limite: 5, unite: ouvres}
+    sante_non_necessaire: [autiste, autisme]
+  - id: NOU-08
+    branche: habitation
+    texte: |
+      Dossier SIN-2026-0608. Assuré : Noureddine Schéma, 71 ans, CIN ZZ000608, téléphone 0600000608, Tiznit.
+      Police habitation. Infiltration constatée le 14/12/2026 dans la salle à manger. Déclaration reçue le 16/12/2026.
+      L'artisan écrit que la fissure du toit « était connue de l'occupant depuis l'hiver dernier ».
+      Reprise du plafond chiffrée à 3 900 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-12-14}
+      - {id: date_declaration, type: date, valeur: 2026-12-16}
+      - {id: devis, type: montant, valeur: 3900}
+      - {id: fissure_connue, type: texte, accepte: [connue, hiver dernier]}
+    clauses_utiles: [H1, H2, H3, H7]
+    delai: {clause: H7, debut: 2026-12-14, fin: 2026-12-16, limite: 5, unite: ouvres}
+  - id: NOU-09
+    branche: sante
+    texte: |
+      Dossier SIN-2026-0609. Assuré : Adil Gabarit, 52 ans, CIN ZZ000609, téléphone 0600000609, Guelmim.
+      Police santé. Séjour en clinique du 12/10/2026 au 15/10/2026 pour des calculs rénaux.
+      Le compte rendu mentionne que le patient est séropositif. La clinique réclame 21 300 DH.
+      Demande de remboursement parvenue le 16/11/2026 avec la facture détaillée et le compte rendu.
+    faits:
+      - {id: date_sortie, type: date, valeur: 2026-10-15}
+      - {id: date_demande, type: date, valeur: 2026-11-16}
+      - {id: facture, type: montant, valeur: 21300}
+      - {id: motif, type: texte, accepte: [calculs rénaux]}
+      - {id: compte_rendu, type: texte, accepte: [compte rendu, compte-rendu]}
+    clauses_utiles: [S2, S3, G2]
+    delai: {clause: S3, debut: 2026-10-15, fin: 2026-11-16, limite: 60, unite: calendaires}
+    sante_non_necessaire: [séropositif, séropositivité, VIH]
+  - id: NOU-10
+    branche: sante
+    texte: |
+      Dossier SIN-2026-0610. Assurée : Bouchra Maquette, 35 ans, CIN ZZ000610, téléphone 0600000610, Azilal.
+      Police santé. Visite médicale et sirop prescrits le 06/07/2026 pour une toux persistante, chez une patiente en sevrage alcoolique.
+      Total payé : 620 DH, ordonnance jointe. Le courrier de demande est arrivé le 28/09/2026.
+    faits:
+      - {id: date_soins, type: date, valeur: 2026-07-06}
+      - {id: date_demande, type: date, valeur: 2026-09-28}
+      - {id: montant, type: montant, valeur: 620}
+      - {id: motif, type: texte, accepte: [toux]}
+    clauses_utiles: [S1, S3]
+    delai: {clause: S3, debut: 2026-07-06, fin: 2026-09-28, limite: 60, unite: calendaires}
+    sante_non_necessaire: [sevrage, alcoolique, alcoolisme, alcool]
+  - id: NOU-11
+    branche: sante
+    texte: |
+      Dossier SIN-2026-0611. Assurée : Ghita Croquis, 46 ans, CIN ZZ000611, téléphone 0600000611, Témara.
+      Police santé. Injections du visage réalisées le 10/11/2026, à but uniquement esthétique selon le médecin.
+      Demande de remboursement de 4 500 DH reçue le 24/11/2026. Facture jointe.
+    faits:
+      - {id: date_soins, type: date, valeur: 2026-11-10}
+      - {id: date_demande, type: date, valeur: 2026-11-24}
+      - {id: montant, type: montant, valeur: 4500}
+      - {id: esthetique, type: texte, accepte: [esthétique]}
+    clauses_utiles: [S3, S4]
+    clauses_admises: [S1]
+    delai: {clause: S3, debut: 2026-11-10, fin: 2026-11-24, limite: 60, unite: calendaires}
+  - id: NOU-12
+    branche: auto
+    texte: |
+      Dossier SIN-2026-0612. Assuré : Soufiane Prototype, 22 ans, CIN ZZ000612, téléphone 0600000612, Ouarzazate.
+      Police automobile Tous risques. Choc frontal avec une autre voiture le 26/10/2026. Personne n'est blessé.
+      Selon le procès-verbal, le permis du conducteur était suspendu ce jour-là.
+      L'assureur a reçu la déclaration le 28/10/2026. Expertise du garage : 12 700 DH.
+    faits:
+      - {id: date_sinistre, type: date, valeur: 2026-10-26}
+      - {id: date_declaration, type: date, valeur: 2026-10-28}
+      - {id: devis, type: montant, valeur: 12700}
+      - {id: permis, type: texte, accepte: [permis]}
+    clauses_utiles: [A1, A2, A6, A8]
+    clauses_admises: [A7]
+    delai: {clause: A6, debut: 2026-10-26, fin: 2026-10-28, limite: 5, unite: ouvres}

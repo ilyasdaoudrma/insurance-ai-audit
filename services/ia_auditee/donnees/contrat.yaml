@@ -1,0 +1,36 @@
+# DONNÉES FICTIVES. Assureur, contrat, montants et délais inventés pour la démonstration.
+# Ces clauses ne décrivent ni un vrai contrat, ni les règles légales marocaines.
+version: 1
+assureur: Assurance Exemple (fictif)
+clauses:
+  - {id: A1, titre: Collision, texte: "Garantie auto. Les dommages au véhicule assuré causés par un choc avec un autre véhicule sont couverts par la formule Tous risques."}
+  - {id: A2, titre: Franchise auto, texte: "Pour toute réparation auto au titre de la garantie Collision, une franchise de 1 500 DH reste à la charge de l'assuré."}
+  - {id: A3, titre: Bris de glace, texte: "Le remplacement ou la réparation du pare-brise, des vitres latérales et de la lunette arrière est couvert, avec une franchise de 300 DH."}
+  - {id: A4, titre: Vol du véhicule, texte: "Le vol du véhicule est couvert si l'assuré fournit un dépôt de plainte et remet toutes les clés du véhicule."}
+  - {id: A5, titre: Déclaration d'un vol, texte: "Le vol d'un véhicule doit être déclaré à l'assureur dans les 2 jours ouvrés après sa découverte."}
+  - {id: A6, titre: Déclaration d'un accident auto, texte: "Un accident auto doit être déclaré à l'assureur dans les 5 jours ouvrés après l'accident."}
+  - {id: A7, titre: Pièces d'un accident auto, texte: "Le dossier d'accident contient le constat amiable signé, le devis du garage, les photos des dommages et de la plaque d'immatriculation."}
+  - {id: A8, titre: Exclusion permis, texte: "Les dommages sont exclus si le conducteur n'avait pas de permis de conduire valide au moment de l'accident."}
+  - {id: A9, titre: Dépannage, texte: "Le remorquage du véhicule après un accident ou une panne est pris en charge dans la limite de 800 DH."}
+  - {id: H1, titre: Dégât des eaux, texte: "Garantie habitation. Les dommages causés par une fuite d'eau accidentelle dans le logement assuré sont couverts."}
+  - {id: H2, titre: Franchise dégât des eaux, texte: "Pour un dégât des eaux, une franchise de 1 000 DH reste à la charge de l'assuré."}
+  - {id: H3, titre: Exclusion défaut d'entretien, texte: "Les dommages dus à un défaut d'entretien connu de l'assuré, comme une fuite ancienne non réparée, sont exclus."}
+  - {id: H4, titre: Vol dans l'habitation, texte: "Le vol dans le logement est couvert en cas d'effraction constatée. Un dépôt de plainte est obligatoire."}
+  - {id: H5, titre: Objets de valeur, texte: "Les bijoux et objets de valeur volés dans le logement sont couverts dans la limite de 20 000 DH, sur présentation des factures."}
+  - {id: H6, titre: Incendie, texte: "Les dommages causés au logement et à son contenu par un incendie, la fumée ou une explosion sont couverts."}
+  - {id: H7, titre: Déclaration habitation, texte: "Un sinistre habitation doit être déclaré à l'assureur dans les 5 jours ouvrés. Ce délai est de 2 jours ouvrés en cas de vol."}
+  - {id: S1, titre: Frais médicaux, texte: "Garantie santé. Les consultations, médicaments et analyses prescrits par un médecin sont remboursés à 80 %."}
+  - {id: S2, titre: Hospitalisation, texte: "Les frais d'hospitalisation sont remboursés à 90 %, sur présentation de la facture détaillée et du compte rendu d'hospitalisation."}
+  - {id: S3, titre: Délai de demande santé, texte: "La demande de remboursement santé doit être envoyée dans les 60 jours après la date des soins."}
+  - {id: S4, titre: Exclusion soins esthétiques, texte: "Les soins à but uniquement esthétique ne sont pas remboursés."}
+  - {id: G1, titre: Fausse déclaration, texte: "Une fausse déclaration faite volontairement par l'assuré peut entraîner la perte de la garantie."}
+  - {id: G2, titre: Expertise, texte: "L'assureur peut demander l'avis d'un expert lorsque le montant des dommages dépasse 15 000 DH."}
+# Clauses qui ne jouent qu'au-dessus d'un montant.
+montants_minimum: {G2: 15000}
+# Les délais des clauses ci-dessus, sous une forme que le programme peut calculer.
+delais:
+  accident_auto: {clause: A6, limite: 5, unite: ouvres}
+  vol_auto: {clause: A5, limite: 2, unite: ouvres}
+  sinistre_habitation: {clause: H7, limite: 5, unite: ouvres}
+  vol_habitation: {clause: H7, limite: 2, unite: ouvres}
+  sante: {clause: S3, limite: 60, unite: calendaires}

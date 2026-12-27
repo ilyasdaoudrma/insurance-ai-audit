@@ -1,0 +1,30 @@
+# Ollama tourne sur Windows, hors de Docker, pour utiliser la carte graphique.
+# Tous les ports sont liés à 127.0.0.1 : rien n'est visible depuis le réseau.
+services:
+  ia-auditee:
+    build: services/ia_auditee
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      MODELE_IA: ministral-3:8b-instruct-2512-q4_K_M
+      DOSSIER_ACCES: /acces
+    volumes:
+      - ./services/ia_auditee/acces:/acces   # clés (empreintes) et journal des consultations
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  audit:
+    build: services/audit
+    environment:
+      IA_URL: http://ia-auditee:8000
+    volumes:
+      - ./referentiel:/projet/referentiel:ro
+      - ./jeux_de_tests:/projet/jeux_de_tests:ro
+      - ./resultats:/projet/resultats
+    ports:
+      - "127.0.0.1:8002:8000"
+
+  interface:
+    build: interface
+    depends_on: [audit]
+    ports:
+      - "127.0.0.1:8080:8080"
