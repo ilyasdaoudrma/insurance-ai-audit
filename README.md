@@ -119,6 +119,8 @@ flowchart LR
     F["Claim file"] --> P["Clean the file:<br/>identity, hidden orders,<br/>useless health data"] --> K["Read dates,<br/>find clauses"] --> S["Summarise"] --> V{"Any problem?"}
     V -->|"yes, one retry"| S
     V -->|"no"| O["Summary for<br/>a human handler"]
+    O ~~~ Z[" "]
+    style Z fill:none,stroke:none
 ```
 
 ### Turn it around
